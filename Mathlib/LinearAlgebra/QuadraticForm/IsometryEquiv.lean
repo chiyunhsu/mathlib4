@@ -177,20 +177,12 @@ theorem equivalent_weightedSumSquares (Q : QuadraticForm K V) :
   let ⟨v, hv₁⟩ := exists_orthogonal_basis (associated_isSymm _ Q)
   ⟨_, ⟨Q.isometryEquivWeightedSumSquares v hv₁⟩⟩
 
--- theorem equivalent_weightedSumSquares_units_of_nondegenerate' (Q : QuadraticForm K V)
---     (hQ : (associated (R := K) Q).SeparatingLeft) :
---     ∃ w : Fin (Module.finrank K V) → Kˣ, Equivalent Q (weightedSumSquares K w) := by
---   obtain ⟨v, hv₁⟩ := exists_orthogonal_basis (associated_isSymm K Q)
---   have hv₂ := hv₁.not_isOrtho_basis_self_of_separatingLeft hQ
---   simp_rw [associated_eq_self_apply] at hv₂
---   exact ⟨fun i => Units.mk0 _ (hv₂ i), ⟨Q.isometryEquivWeightedSumSquares v hv₁⟩⟩
-
 variable {ι κ S R : Type*}
 variable [Fintype ι] [Fintype κ] [CommSemiring R] [Monoid S] [DistribMulAction S R]
 variable [SMulCommClass S R R]
 variable (w : ι → S)
 
-lemma weightedSumSquares_comp_equiv (f : κ ≃ ι) :
+theorem weightedSumSquares_comp_equiv (f : κ ≃ ι) :
     weightedSumSquares R (w ∘ f) =
       (weightedSumSquares R w).comp (LinearEquiv.funCongrLeft R R f.symm) := by
   ext m
@@ -203,13 +195,14 @@ def weightedSumSquaresCongr (f : κ ≃ ι) :
   (weightedSumSquares_comp_equiv (R := R) w f) ▸
     (weightedSumSquares R w).isometryEquivOfCompLinearEquiv _
 
-lemma weightedSumSquaresCongr_equivalent (f : κ ≃ ι) :
+theorem weightedSumSquaresCongr_equivalent (f : κ ≃ ι) :
     (weightedSumSquares R w).Equivalent (weightedSumSquares R (w ∘ f)) :=
   ⟨weightedSumSquaresCongr w f⟩
 
 /-- The isometry between two weighted sum of squares, give that each weight is scaled by the square
 of a unit. -/
-def isometryEquivWeightedSumSquaresWeightedSumSquares (u : ι → Sˣ) (h : ∀ i, w' i * u i ^ 2 = w i) :
+def isometryEquivWeightedSumSquaresWeightedSumSquares [IsScalarTower S R R]
+    (w' : ι → S) (u : ι → Sˣ) (h : ∀ i, w' i * u i ^ 2 = w i) :
     IsometryEquiv (weightedSumSquares R w) (weightedSumSquares R w') where
   toFun x := u • x
   invFun x := u⁻¹ • x
