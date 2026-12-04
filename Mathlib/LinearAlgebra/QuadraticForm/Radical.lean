@@ -199,26 +199,4 @@ lemma finrank_radical_of_equiv_weightedSumSquares {M : Type*} [AddCommGroup M] [
     Module.finrank 𝕜 Q.radical = {i | w i = 0}.ncard := by
   rw [hQ.rank_radical_eq, radical_weightedSumSquares, Pi.dim_spanSubset]
 
-variable {K V : Type*}
-variable [Field K] [Invertible (2 : K)] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
-
--- theorem equivalent_weightedSumSquares_units_of_nondegenerate' (Q : QuadraticForm K V)
---     (hQ : (associated (R := K) Q).SeparatingLeft) :
---     ∃ w : Fin (Module.finrank K V) → Kˣ, Equivalent Q (weightedSumSquares K w) := by
---   obtain ⟨v, hv₁⟩ := exists_orthogonal_basis (associated_isSymm K Q)
---   have hv₂ := hv₁.not_isOrtho_basis_self_of_separatingLeft hQ
---   simp_rw [associated_eq_self_apply] at hv₂
---   exact ⟨fun i => Units.mk0 _ (hv₂ i), ⟨Q.isometryEquivWeightedSumSquares v hv₁⟩⟩
-theorem equivalent_weightedSumSquares_units_of_nondegenerate (Q : QuadraticForm K V)
-    (hQ : Q.Nondegenerate) :
-    ∃ w : Fin (Module.finrank K V) → Kˣ, Q.Equivalent (weightedSumSquares K w) := by
-  obtain ⟨v, hv₁⟩ := LinearMap.BilinForm.exists_orthogonal_basis (associated_isSymm K Q)
-  have hv₂ := hv₁.not_isOrtho_basis_self_of_separatingLeft (nondegenerate_associated_iff.mpr hQ).1
-  simp_rw [associated_eq_self_apply] at hv₂
-  exact ⟨fun i => Units.mk0 _ (hv₂ i), ⟨Q.isometryEquivWeightedSumSquares v hv₁⟩⟩
-
-@[deprecated (since := "2026-12-01")]
-alias equivalent_weightedSumSquares_units_of_nondegenerate' :=
-  equivalent_weightedSumSquares_units_of_nondegenerate
-
 end QuadraticForm
